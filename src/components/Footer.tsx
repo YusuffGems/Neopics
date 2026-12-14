@@ -1,4 +1,4 @@
-import { Instagram, ArrowUpRight, MessageCircle } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { buildWaUrl, trackWaClick } from "@/lib/wa";
 
 import p1 from "@/assets/portfolio-1.jpg";
@@ -16,113 +16,120 @@ const footerWa = buildWaUrl({
 });
 
 const grid = [p1, p2, p3, p4, p5, p6];
+
 const INSTAGRAM_URL = "https://www.instagram.com/jayarajs2006";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background text-foreground overflow-hidden">
-      {/* FULL-BLEED INSTAGRAM FILMSTRIP */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-border">
-        {grid.map((src, i) => (
+    <footer className="border-t border-border">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 py-20">
+
+        {/* TOP SECTION */}
+        <div className="text-center mb-12">
+          <span className="text-[10px] uppercase tracking-[0.4em] text-accent">
+            Follow Us
+          </span>
+
           <a
-            key={i}
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative aspect-[4/5] overflow-hidden group border-r border-b lg:border-b-0 border-border last:border-r-0"
+            className="flex flex-col items-center gap-3 mt-6 group"
           >
-            <img
-              src={src}
-              alt={`Neopics portfolio preview ${i + 1}`}
-              loading="lazy"
-              className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
-            />
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-white bg-black/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20">
-                <Instagram size={12} />
-                View
-              </span>
+            <div className="size-10 rounded-full border border-foreground/15 flex items-center justify-center hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all">
+              <Instagram size={16} />
+            </div>
+
+            <div className="text-center">
+              <p className="text-xs text-muted-foreground mt-1 tracking-wide">
+                Wedding • Portrait • Cinematic Photography
+              </p>
             </div>
           </a>
-        ))}
-      </div>
+        </div>
 
-      {/* MAIN EDITORIAL CTA & BRAND SECTION */}
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end pb-16 border-b border-border">
-          
-          {/* LEFT: BIG EDITORIAL HEADING */}
-          <div className="lg:col-span-7 space-y-4">
-            <span className="inline-block text-[10px] uppercase tracking-[0.4em] text-accent">
-              Let’s Create Together
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif italic tracking-wide leading-tight">
-              Timeless frames for your <br className="hidden sm:block" />
-              most defining moments.
-            </h2>
-          </div>
+        {/* IMAGE GRID */}
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-2 mb-20">
+          {grid.map((src, i) => (
+            <a
+              key={i}
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="aspect-square overflow-hidden group"
+            >
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
+              />
+            </a>
+          ))}
+        </div>
 
-          {/* RIGHT: SPECIALTIES & ACTION BUTTONS */}
-          <div className="lg:col-span-5 flex flex-col lg:items-end justify-between gap-6">
-            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground lg:text-right">
-              Wedding • Portrait • Cinematic Photography
-            </p>
+        {/* BOTTOM SECTION */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 pt-10 border-t border-border">
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={footerWa}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWaClick("footer")}
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-foreground text-background text-xs uppercase tracking-[0.2em] font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
-              >
-                <MessageCircle size={15} />
-                Book a Session
-              </a>
+          {/* LEFT: LOGO + SOCIAL (NOW TOGETHER) */}
+          <div className="flex items-center gap-6">
 
+            {/* BRAND LOGO */}
+            <a
+              href="#"
+              className="flex items-center gap-3 text-xl md:text-2xl font-serif tracking-[0.2em] italic"
+            >
+              <img
+                src={Neopics}
+                alt="NEOPICS Logo"
+                className="h-20 w-20 object-contain"
+              />
+            </a>
+
+            {/* SOCIAL ICONS */}
+            <div className="flex gap-4">
+
+              {/* INSTAGRAM */}
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-foreground/20 text-xs uppercase tracking-[0.2em] hover:border-accent hover:text-accent transition-colors"
+                aria-label="Visit our Instagram profile"
+                className="size-9 rounded-full border border-foreground/15 flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all"
               >
                 <Instagram size={15} />
-                @jayarajs2006
-                <ArrowUpRight size={14} />
               </a>
+
+              {/* WHATSAPP */}
+              <a
+                href={footerWa}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                onClick={() => trackWaClick("footer")}
+                className="size-9 rounded-full border border-foreground/15 flex items-center justify-center hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all text-[11px] font-bold"
+              >
+                W
+              </a>
+
             </div>
           </div>
-        </div>
 
-        {/* BOTTOM BAR: LOGO, COPYRIGHT & CREDIT */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <a href="#" className="flex items-center gap-3 group">
-            <img
-              src={Neopics}
-              alt="NEOPICS Logo"
-              className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-          </a>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 text-[11px] text-muted-foreground">
-            <span className="uppercase tracking-[0.2em] text-[10px]">
-              © {new Date().getFullYear()} Neopics. All rights reserved.
-            </span>
-
-            <span className="hidden sm:inline text-border">|</span>
-
-            <span>
+          {/* COPYRIGHT */}
+          <div className="text-[10px] uppercase tracking-widest text-muted-foreground flex flex-col items-center gap-1">
+            <span className="normal-case tracking-normal text-[11px]">
               Designed & Developed by{" "}
               <a
                 href="https://www.yusuffux.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground font-medium hover:text-accent transition-colors underline-offset-4 hover:underline"
+                className="text-primary hover:underline"
               >
                 YusuffGems
               </a>
             </span>
           </div>
+
         </div>
       </div>
     </footer>
